@@ -1,13 +1,27 @@
 package com.taskflow.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.taskflow.model.Task;
+import com.taskflow.service.TaskService;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
+@RequestMapping("/api/tasks")
 public class TaskController {
 
-    @GetMapping("/api/tasks")
-    public String getTasks() {
-        return "Welcome to TaskFlow!";
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @GetMapping
+    public List<Task> getTasks() {
+        return taskService.getAllTasks();
+    }
+
+    @PostMapping
+    public Task createTask(@RequestBody Task task) {
+        return taskService.createTask(task);
     }
 }
